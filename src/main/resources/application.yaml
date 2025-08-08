@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: mcp-server
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/nutrition
+    username: postgres
+    password: passw0rd
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  docker:
+    compose:
+      file: compose.yaml
+
+    ai:
+        mcp:
+          server:
+            name: mcp-server
+            version: 1.0.0
+            type: SYNC
+            instructions: " This server provides tools for working with nutrition and food plan"
+         #  sse-message-endpoint: /mcp/messages
+            capabilities:
+              tool: true
+              resource: true
+              prompt: true
+              completion: true
+
+server:
+  port: 8083
