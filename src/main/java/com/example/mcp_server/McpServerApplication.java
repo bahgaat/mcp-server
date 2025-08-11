@@ -1,6 +1,7 @@
 package com.example.mcp_server;
 
 import com.example.mcp_server.tools.FoodTools;
+import com.example.mcp_server.tools.UserTools;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.tool.method.MethodToolCallbackProvider;
 import org.springframework.boot.SpringApplication;
@@ -14,11 +15,11 @@ public class McpServerApplication {
 		SpringApplication.run(McpServerApplication.class, args);
 	}
 
-	@Bean
-	public ToolCallbackProvider tools(FoodTools foodTools) {
-		return MethodToolCallbackProvider.builder()
-				.toolObjects(foodTools)
-				.build();
-	}
+    @Bean
+    public ToolCallbackProvider tools(FoodTools foodTools, UserTools userTools) {
+        return MethodToolCallbackProvider.builder()
+                .toolObjects(foodTools, userTools)
+                .build();
+    }
 
 }
